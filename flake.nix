@@ -120,12 +120,15 @@
               users.${username} = {
                 home.stateVersion = "23.05";
                 programs.home-manager.enable = true;
-                imports = [ inputs.handy.homeManagerModules.default ] ++ (lib.my.importFrom ./home);
+                imports = [
+                  inputs.handy.homeManagerModules.default
+                ]
+                ++ (lib.my.importFrom ./home);
               };
             };
           }
           inputs.handy.nixosModules.default
-          { programs.handy.enable = true; }
+          { programs.handy.enable = false; }
           inputs.nixflix.nixosModules.default
           (import ./system/nixflix.nix { inherit pkgs lib; })
         ];

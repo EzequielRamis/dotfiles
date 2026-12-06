@@ -1,6 +1,6 @@
 -- This is an example Hyprland Lua config file.
 -- Refer to the wiki for more information.
--- https://wiki.hypr.land/Configuring/Start/
+-- https://wiki.hypr.land/configuring/
 
 -- Please note not all available settings / options are set here.
 -- For a full list, see the wiki
@@ -14,14 +14,15 @@
 ---- MONITORS ----
 ------------------
 
--- See https://wiki.hypr.land/Configuring/Basics/Monitors/
+-- See https://wiki.hypr.land/configuring/core/monitors/
 hl.monitor({
     output   = "",
     mode     = "preferred",
     position = "auto",
     scale    = "1.5",
     bitdepth = 10,
-    cm       = "hdr"
+    cm       = "hdredid",
+    supports_hdr = 1,
 })
 
 
@@ -32,14 +33,14 @@ hl.monitor({
 -- Set programs that you use
 local terminal    = "kitty"
 local fileManager = "pcmanfm"
-local menu        = "rofit -show drun"
+local rofi        = ".dotfiles/bin/rofit"
 
 
 -------------------
 ---- AUTOSTART ----
 -------------------
 
--- See https://wiki.hypr.land/Configuring/Basics/Autostart/
+-- See https://wiki.hypr.land/configuring/core/autostart/
 
 -- Autostart necessary processes (like notifications daemons, status bars, etc.)
 -- Or execute your favorite apps at launch like this:
@@ -53,7 +54,7 @@ end)
 ---- ENVIRONMENT VARIABLES ----
 -------------------------------
 
--- See https://wiki.hypr.land/Configuring/Advanced-and-Cool/Environment-variables/
+-- Refer to https://wiki.hypr.land/configuring/core/environment-variables/
 
 hl.env("XCURSOR_SIZE", "24")
 hl.env("HYPRCURSOR_SIZE", "24")
@@ -63,7 +64,7 @@ hl.env("HYPRCURSOR_SIZE", "24")
 ----- PERMISSIONS -----
 -----------------------
 
--- See https://wiki.hypr.land/Configuring/Advanced-and-Cool/Permissions/
+-- See https://wiki.hypr.land/configuring/core/advanced-configuration/permissions/
 -- Please note permission changes here require a Hyprland restart and are not applied on-the-fly
 -- for security reasons
 
@@ -82,7 +83,6 @@ hl.env("HYPRCURSOR_SIZE", "24")
 ---- LOOK AND FEEL ----
 -----------------------
 
--- Refer to https://wiki.hypr.land/Configuring/Basics/Variables/
 hl.config({
     general = {
         gaps_in  = 5,
@@ -98,10 +98,11 @@ hl.config({
         -- Set to true to enable resizing windows by clicking and dragging on borders and gaps
         resize_on_border = false,
 
-        -- Please see https://wiki.hypr.land/Configuring/Advanced-and-Cool/Tearing/ before you turn this on
+        -- Please see https://wiki.hypr.land/configuring/extra/tearing/ before you turn this on
         allow_tearing = false,
 
         layout = "dwindle",
+        no_focus_fallback = true
     },
 
     decoration = {
@@ -132,7 +133,7 @@ hl.config({
     },
 })
 
--- Default curves and animations, see https://wiki.hypr.land/Configuring/Advanced-and-Cool/Animations/
+-- Default curves and animations, see https://wiki.hypr.land/configuring/core/animations/
 hl.curve("easeOutQuint",   { type = "bezier", points = { {0.23, 1},    {0.32, 1}    } })
 hl.curve("easeInOutCubic", { type = "bezier", points = { {0.65, 0.05}, {0.36, 1}    } })
 hl.curve("linear",         { type = "bezier", points = { {0, 0},       {1, 1}       } })
@@ -142,25 +143,25 @@ hl.curve("quick",          { type = "bezier", points = { {0.15, 0},    {0.1, 1} 
 -- Default springs
 hl.curve("easy",           { type = "spring", mass = 1, stiffness = 71.2633, dampening = 15.8273644 })
 
-hl.animation({ leaf = "global",        enabled = true,  speed = 10,   bezier = "default" })
-hl.animation({ leaf = "border",        enabled = true,  speed = 5.39, bezier = "easeOutQuint" })
-hl.animation({ leaf = "windows",       enabled = true,  speed = 4.79, spring = "easy" })
-hl.animation({ leaf = "windowsIn",     enabled = true,  speed = 4.1,  spring = "easy",         style = "popin 87%" })
-hl.animation({ leaf = "windowsOut",    enabled = true,  speed = 1.49, bezier = "linear",       style = "popin 87%" })
-hl.animation({ leaf = "fadeIn",        enabled = true,  speed = 1.73, bezier = "almostLinear" })
-hl.animation({ leaf = "fadeOut",       enabled = true,  speed = 1.46, bezier = "almostLinear" })
-hl.animation({ leaf = "fade",          enabled = true,  speed = 3.03, bezier = "quick" })
-hl.animation({ leaf = "layers",        enabled = true,  speed = 3.81, bezier = "easeOutQuint" })
-hl.animation({ leaf = "layersIn",      enabled = true,  speed = 4,    bezier = "easeOutQuint", style = "fade" })
-hl.animation({ leaf = "layersOut",     enabled = true,  speed = 1.5,  bezier = "linear",       style = "fade" })
-hl.animation({ leaf = "fadeLayersIn",  enabled = true,  speed = 1.79, bezier = "almostLinear" })
-hl.animation({ leaf = "fadeLayersOut", enabled = true,  speed = 1.39, bezier = "almostLinear" })
-hl.animation({ leaf = "workspaces",    enabled = true,  speed = 1.94, bezier = "almostLinear", style = "fade" })
-hl.animation({ leaf = "workspacesIn",  enabled = true,  speed = 1.21, bezier = "almostLinear", style = "fade" })
-hl.animation({ leaf = "workspacesOut", enabled = true,  speed = 1.94, bezier = "almostLinear", style = "fade" })
-hl.animation({ leaf = "zoomFactor",    enabled = true,  speed = 7,    bezier = "quick" })
+hl.animation({ leaf = "global",        enabled = false,  speed = 10,   bezier = "default" })
+hl.animation({ leaf = "border",        enabled = false,  speed = 5.39, bezier = "easeOutQuint" })
+hl.animation({ leaf = "windows",       enabled = false,  speed = 4.79, spring = "easy" })
+hl.animation({ leaf = "windowsIn",     enabled = false,  speed = 4.1,  spring = "easy",         style = "popin 87%" })
+hl.animation({ leaf = "windowsOut",    enabled = false,  speed = 1.49, bezier = "linear",       style = "popin 87%" })
+hl.animation({ leaf = "fadeIn",        enabled = false,  speed = 1.73, bezier = "almostLinear" })
+hl.animation({ leaf = "fadeOut",       enabled = false,  speed = 1.46, bezier = "almostLinear" })
+hl.animation({ leaf = "fade",          enabled = false,  speed = 3.03, bezier = "quick" })
+hl.animation({ leaf = "layers",        enabled = false,  speed = 3.81, bezier = "easeOutQuint" })
+hl.animation({ leaf = "layersIn",      enabled = false,  speed = 4,    bezier = "easeOutQuint", style = "fade" })
+hl.animation({ leaf = "layersOut",     enabled = false,  speed = 1.5,  bezier = "linear",       style = "fade" })
+hl.animation({ leaf = "fadeLayersIn",  enabled = false,  speed = 1.79, bezier = "almostLinear" })
+hl.animation({ leaf = "fadeLayersOut", enabled = false,  speed = 1.39, bezier = "almostLinear" })
+hl.animation({ leaf = "workspaces",    enabled = false,  speed = 1.94, bezier = "almostLinear", style = "fade" })
+hl.animation({ leaf = "workspacesIn",  enabled = false,  speed = 1.21, bezier = "almostLinear", style = "fade" })
+hl.animation({ leaf = "workspacesOut", enabled = false,  speed = 1.94, bezier = "almostLinear", style = "fade" })
+hl.animation({ leaf = "zoomFactor",    enabled = false,  speed = 7,    bezier = "quick" })
 
--- Ref https://wiki.hypr.land/Configuring/Basics/Workspace-Rules/
+-- Ref https://wiki.hypr.land/configuring/core/rules/workspace-rules/
 -- "Smart gaps" / "No gaps when only"
 -- uncomment all if you wish to use that.
 -- hl.workspace_rule({ workspace = "w[tv1]", gaps_out = 0, gaps_in = 0 })
@@ -178,7 +179,7 @@ hl.animation({ leaf = "zoomFactor",    enabled = true,  speed = 7,    bezier = "
 --     rounding    = 0,
 -- })
 
--- See https://wiki.hypr.land/Configuring/Layouts/Dwindle-Layout/ for more
+-- See https://wiki.hypr.land/configuring/layouts/dwindle-layout/ for more
 hl.config({
     dwindle = {
         force_split = 2,
@@ -188,14 +189,14 @@ hl.config({
     },
 })
 
--- See https://wiki.hypr.land/Configuring/Layouts/Master-Layout/ for more
+-- See https://wiki.hypr.land/configuring/layouts/master-layout/ for more
 hl.config({
     master = {
         new_status = "master",
     },
 })
 
--- See https://wiki.hypr.land/Configuring/Layouts/Scrolling-Layout/ for more
+-- See https://wiki.hypr.land/configuring/layouts/scrolling-layout/ for more
 hl.config({
     scrolling = {
         fullscreen_on_one_column = true,
@@ -224,6 +225,13 @@ hl.config({
         use_nearest_neighbor = false,
         force_zero_scaling = true,
     },
+    render = {
+        direct_scanout = 0,
+        cm_auto_hdr = 2
+    },
+    debug = {
+	disable_logs = false
+    }
 })
 
 
@@ -252,7 +260,7 @@ hl.config({
 })
 
 -- Example per-device config
--- See https://wiki.hypr.land/Configuring/Advanced-and-Cool/Devices/ for more
+-- See https://wiki.hypr.land/configuring/core/devices/ for more
 hl.device({
     name        = "epic-mouse-v1",
     sensitivity = -0.5,
@@ -286,13 +294,13 @@ hl.bind(mainMod .. " + Space", hl.dsp.submap("space chord"))
 
 -- Start a submap called "resize".
 hl.define_submap("space chord", "reset", function()
-    hl.bind("Space", hl.dsp.exec_cmd(menu))
+    bind_with_mainMod("Space", hl.dsp.exec_cmd(rofi .. " -show drun"))
 
     bind_with_mainMod("f", hl.dsp.exec_cmd("firefox"))
     bind_with_mainMod("m", hl.dsp.exec_cmd(fileManager))
-    bind_with_mainMod("q", hl.dsp.exec_cmd("rofit -show p -modi \"p:rofi-power --choices=shutdown/reboot/logout\" -theme power"))
-    bind_with_mainMod("u", hl.dsp.exec_cmd("rofit -show emoji -emoji-format \"{emoji}\" -modi emoji -theme emoji"))
-    bind_with_mainMod("n", hl.dsp.exec_cmd("rofit -show calc -modi calc -no-show-match -no-sort -automatic-save-to-history -theme calc"))
+    bind_with_mainMod("q", hl.dsp.exec_cmd(rofi .. " -show p -modi \"p:.dotfiles/bin/rofi-power --choices=shutdown/reboot/logout\" -theme power"))
+    bind_with_mainMod("u", hl.dsp.exec_cmd(rofi .. " -show emoji -emoji-format \"{emoji}\" -modi emoji -theme emoji"))
+    bind_with_mainMod("n", hl.dsp.exec_cmd(rofi .. " -show calc -modi calc -no-show-match -no-sort -automatic-save-to-history -theme calc"))
 
 end)
 
@@ -319,7 +327,7 @@ hl.bind("XF86AudioRaiseVolume", hl.dsp.exec_cmd("wpctl set-volume -l 1 @DEFAULT_
 hl.bind("XF86AudioLowerVolume", hl.dsp.exec_cmd("wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-"),      { locked = true, repeating = true })
 hl.bind("XF86AudioMute",        hl.dsp.exec_cmd("wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle"),     { locked = true, repeating = true })
 
--- Example binds, see https://wiki.hypr.land/Configuring/Basics/Binds/ for more
+-- Example binds, see https://wiki.hypr.land/configuring/core/binds/ for more
 hl.bind(mainMod .. " + Return", hl.dsp.exec_cmd(terminal))
 hl.bind(mainMod .. " + q", hl.dsp.layout("rotatesplit -90")) -- dwindle only
 hl.bind(mainMod .. " + e", hl.dsp.layout("rotatesplit 90")) -- dwindle only
@@ -384,8 +392,8 @@ hl.bind(mainMod .. " + mouse:273", hl.dsp.window.resize(), { mouse = true })
 ---- WINDOWS AND WORKSPACES ----
 --------------------------------
 
--- See https://wiki.hypr.land/Configuring/Basics/Window-Rules/
--- and https://wiki.hypr.land/Configuring/Basics/Workspace-Rules/
+-- See https://wiki.hypr.land/configuring/core/rules/window-rules/
+-- and https://wiki.hypr.land/configuring/core/rules/workspace-rules/
 
 -- Example window rules that are useful
 
@@ -410,7 +418,7 @@ hl.window_rule({
         pin        = false,
     },
 
-    no_focus = true,
+    no_focus = true
 })
 
 -- Layer rules also return a handle.

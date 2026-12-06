@@ -41,7 +41,7 @@ in
     libvterm-neovim
     pandoc
     # org
-    texlive.combined.scheme-medium
+    # texlive.combined.scheme-medium
     # (python3.withPackages (p: with p; [ grip ]))
     lua-language-server
   ];

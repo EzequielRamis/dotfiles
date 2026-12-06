@@ -13,7 +13,7 @@
     wineWow64Packages.stable
     winetricks
     # (steam.override { extraPkgs = (pkgs: with pkgs; [ gamemode ]); })
-    (discord.override { nss = nss_latest; })
+    discord
     jstest-gtk
     linuxConsoleTools
     prismlauncher

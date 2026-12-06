@@ -5,7 +5,7 @@
 }:
 {
   nixflix = {
-    enable = true;
+    enable = false;
     mediaDir = "/ssd/media";
     stateDir = "/ssd/.media_state";
 
@@ -66,12 +66,12 @@
           password = "admin";
         };
         indexers = [
-          # {
-          #   name = "The Pirate Bay";
-          # }
-          # {
-          #   name = "LimeTorrents";
-          # }
+          {
+            name = "The Pirate Bay";
+          }
+          {
+            name = "LimeTorrents";
+          }
 
           # Cloudflare protection
           # {

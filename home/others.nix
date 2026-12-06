@@ -6,7 +6,7 @@
 }:
 
 {
-  services.handy.enable = true;
+  services.handy.enable = false;
   home.packages = with pkgs; [
     jq
     jless
@@ -47,7 +47,7 @@
     qrencode
     openrgb
     piper
-    mpv
+    vlc
     zoom-us
     teams-for-linux
 
@@ -68,6 +68,7 @@
     gucharmap
     fontforge-gtk
     simple-scan
+    smartmontools
 
     # candy
     cmatrix

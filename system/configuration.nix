@@ -149,14 +149,14 @@
     # Dead simple TTY-based auto-login setup for Hyprland
     xserver.displayManager.lightdm.enable = false; # Disable default display manager (ensure no other DMs are enabled)
     getty.autologinUser = "${username}"; # Auto-login user on boot
+    smartd.enable = true;
+    smartd.autodetect = true;
   }
   // secrets.services;
 
-  # Dead simple TTY-based auto-login setup for Hyprland
   environment.loginShellInit = ''
-    # Launch Hyprland on TTY1, return to TTY when exiting
-    if [ "$(tty)" = "/dev/tty1" ]; then
-      start-hyprland 
+    if uwsm check may-start; then
+        exec uwsm start hyprland.desktop
     fi
   '';
 

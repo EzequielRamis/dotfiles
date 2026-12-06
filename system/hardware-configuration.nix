@@ -46,17 +46,6 @@
     fsType = "ext4";
   };
 
-  fileSystems."/ssd" = {
-    device = "/dev/disk/by-uuid/cbfef0ae-7b3b-4ccc-95a9-a4dc256330c9";
-    fsType = "ext4";
-  };
-
-  fileSystems."/home/ezequiel/ssd" = {
-    device = "/ssd";
-    fsType = "ext4";
-    options = [ "bind" ];
-  };
-
   swapDevices = [ ];
 
   # Enables DHCP on each ethernet and wireless interface. In case of scripted networking
