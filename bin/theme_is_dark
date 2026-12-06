@@ -1,6 +1,6 @@
 #!/bin/sh
 
-case "$(dump_xsettings)" in
+case "$(dconf read /org/gnome/desktop/interface/color-scheme)" in
     *dark*) true;;
     *) false;;
 esac

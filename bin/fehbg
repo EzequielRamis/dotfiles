@@ -6,14 +6,14 @@ CURRENT="$(cat /tmp/current_wallpaper.txt)"
 case "$1" in
     set)
         basename $2 > /tmp/current_wallpaper.txt
-        feh --bg-fill --no-fehbg $2;;
+        hyprctl hyprpaper wallpaper "HDMI-A-1,$2";;
     random)
         CURRENT="$(ls ~/Pictures/Wallpapers/$($THEME && echo Dark || echo Light) -1 | fgrep -v $CURRENT | shuf -n1)"
         echo "$CURRENT" > /tmp/current_wallpaper.txt
-        feh --bg-fill --no-fehbg ~/Pictures/Wallpapers/$($THEME && echo Dark || echo Light)/$CURRENT;;
+        hyprctl hyprpaper wallpaper "HDMI-A-1,/home/ezequiel/Pictures/Wallpapers/$($THEME && echo Dark || echo Light)/$CURRENT";;
     theme)
         if $THEME;
-            then feh --bg-fill --no-fehbg ~/Pictures/Wallpapers/Light/$CURRENT
-            else feh --bg-fill --no-fehbg ~/Pictures/Wallpapers/Dark/$CURRENT
+            then hyprctl hyprpaper wallpaper "HDMI-A-1,~/Pictures/Wallpapers/Light/$CURRENT"
+            else hyprctl hyprpaper wallpaper "HDMI-A-1,~/Pictures/Wallpapers/Dark/$CURRENT"
         fi;;
 esac

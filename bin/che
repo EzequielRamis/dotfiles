@@ -147,10 +147,12 @@ case "$1" in
                 else che theme dark
                 fi;;
             light)
+                fehbg theme
                 dconf write /org/gnome/desktop/interface/color-scheme '"prefer-light"'
                 emacsclient -e "(sync-theme-light)" &> /dev/null
                 pkill -USR1 -f kitty;;
             dark)
+                fehbg theme
                 dconf write /org/gnome/desktop/interface/color-scheme '"prefer-dark"'
                 emacsclient -e "(sync-theme-dark)" &> /dev/null
                 pkill -USR1 -f kitty;;

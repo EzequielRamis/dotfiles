@@ -18,7 +18,7 @@ in
       enable_audio_bell = true;
       allow_remote_control = true;
       window_padding_width = "16";
-      background_opacity = "1";
+      background_opacity = "0.9";
       cursor_text_color = "background";
     };
     autoThemeFiles = {

@@ -19,7 +19,7 @@
 .browser-toolbar:not(.titlebar-color) {
   background-color: color-mix(
     in srgb,
-    var(--toolbar-bgcolor) 70%,
+    var(--toolbar-background-color) 70%,
     transparent
   ) !important;
   background-image: none !important;
@@ -36,7 +36,7 @@
 .tab-background:is([selected], [multiselected]) {
   background-color: color-mix(
     in srgb,
-    var(--toolbar-bgcolor) 70%,
+    var(--toolbar-background-color) 70%,
     transparent
   ) !important;
   background-image: none !important;
@@ -164,7 +164,7 @@ menuseparator {
 #navigator-toolbox {
   background-color: color-mix(
     in srgb,
-    var(--toolbar-bgcolor) 70%,
+    var(--toolbar-background-color) 70%,
     transparent
   ) !important;
 }
