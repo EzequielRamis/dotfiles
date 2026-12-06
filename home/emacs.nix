@@ -12,6 +12,7 @@ let
 in
 {
   programs.emacs = {
+    # package = pkgs.emacs-pwayl;
     enable = true;
     extraPackages = epkgs: [
       epkgs.vterm

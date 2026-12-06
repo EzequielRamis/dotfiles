@@ -34,6 +34,10 @@
       url = "github:kiriwalawren/nixflix";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    emacs-overlay = {
+      url = "github:nix-community/emacs-overlay";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
   outputs =
@@ -69,6 +73,7 @@
 
       pkgs = mkPkgs {
         overlays = [
+          inputs.emacs-overlay.overlays.default
           (final: prev: rec {
             my = lib.my.mapModules ./pkgs (
               p:
