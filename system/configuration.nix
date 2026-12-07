@@ -60,6 +60,17 @@
   hardware.graphics.extraPackages32 = with pkgs.pkgsi686Linux; [ libva ];
   environment.sessionVariables.LD_LIBRARY_PATH = [ "/run/opengl-driver/lib" ];
 
+  # https://codeberg.org/ezemtsov/ewm/issues/250
+  environment.sessionVariables.__EGL_EXTERNAL_PLATFORM_CONFIG_DIRS = toString (
+    pkgs.runCommand "egl-platform-legacy-only" { } ''
+      mkdir -p $out
+      cp ${pkgs.egl-wayland}/share/egl/egl_external_platform.d/10_nvidia_wayland.json $out/
+      cp ${pkgs.egl-gbm}/share/egl/egl_external_platform.d/15_nvidia_gbm.json $out/
+      cp ${pkgs.egl-x11}/share/egl/egl_external_platform.d/20_nvidia_xcb.json $out/
+      cp ${pkgs.egl-x11}/share/egl/egl_external_platform.d/20_nvidia_xlib.json $out/
+    ''
+  ); # omit $out/09_nvidia_wayland2.json
+
   hardware.bluetooth.enable = true;
 
   hardware.nvidia.open = false;
@@ -172,6 +183,7 @@
       lmodern
       corefonts
       google-fonts
+      symbola
     ];
     fontconfig = {
       defaultFonts = {
